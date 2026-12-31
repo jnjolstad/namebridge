@@ -1,0 +1,79 @@
+namespace namebridge
+
+pub struct Suggestion {
+    pub needle: str,
+    pub foreign: str,
+    pub langs: str,
+    pub blood: str,
+    pub diagnostic: str,
+}
+
+pub fn suggestions_for(text: str) -> Vec<Suggestion> {
+    let hits = hits_from_text(diagnostics_from_saved(text))
+    let out: Vec<Suggestion> = []
+    let seen: Vec<str> = []
+    for hit in hits {
+        let found = lookup(hit.needle)
+        for item in found {
+            let key = "${hit.needle}|${item.foreign}|${hit.diagnostic}"
+            if seen.contains(key) {
+                continue
+            }
+            seen.push(key)
+            out.push(Suggestion {
+                needle: hit.needle.clone(),
+                foreign: item.foreign.clone(),
+                langs: item.langs.clone(),
+                blood: item.blood.clone(),
+                diagnostic: hit.diagnostic.clone(),
+            })
+        }
+    }
+    out
+}
+
+pub fn format_suggestions(items: Vec<Suggestion>, json: bool) -> str {
+    if json {
+        let body = ""
+        for i in 0..items.len() {
+            let s = items[i]
+            if i > 0 {
+                body.push(",")
+            }
+            body.push("{\"needle\":\"${escape_json(s.needle)}\",\"foreign\":\"${escape_json(s.foreign)}\",\"langs\":\"${escape_json(s.langs)}\",\"blood\":\"${escape_json(s.blood)}\"}")
+        }
+        return "{\"count\":${items.len()},\"suggestions\":[$body]}\n"
+    }
+    if items.is_empty() {
+        return "no familiar API-name suggestions\n"
+    }
+    let out = "namebridge suggestions (${items.len()}):\n"
+    for s in items {
+        out.push("  ${s.foreign} (${s.langs}) -> ${s.blood}\n")
+    }
+    out
+}
+
+pub fn format_mappings(json: bool) -> str {
+    let items = mappings()
+    if json {
+        let body = ""
+        for i in 0..items.len() {
+            let m = items[i]
+            if i > 0 {
+                body.push(",")
+            }
+            body.push("{\"foreign\":\"${escape_json(m.foreign)}\",\"kind\":\"${escape_json(m.kind)}\",\"langs\":\"${escape_json(m.langs)}\",\"blood\":\"${escape_json(m.blood)}\"}")
+        }
+        return "{\"toolchain\":\"0.0.29\",\"count\":${items.len()},\"mappings\":[$body]}\n"
+    }
+    let out = "namebridge mappings for Blood 0.0.29 (${items.len()}):\n"
+    for m in items {
+        out.push("  ${m.foreign} [${m.kind}; ${m.langs}] -> ${m.blood}\n")
+    }
+    out
+}
+
+priv fn escape_json(s: str) -> str {
+    s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n")
+}

@@ -1,0 +1,152 @@
+namespace namebridge
+
+pub struct Hit {
+    pub code: str,
+    pub needle: str,
+    pub diagnostic: str,
+}
+
+priv fn after(text: str, marker: str) -> Option<str> {
+    let found = try text.find(marker)
+    match found {
+        .Ok(at) => {
+            let start = at + marker.len()
+            if start > text.len() {
+                .None
+            } else {
+                .Some(text[start..text.len()].clone())
+            }
+        },
+        .Err(_) => .None,
+    }
+}
+
+priv fn take_ident(text: str) -> str {
+    let i: u64 = 0
+    while i < text.len() {
+        let b = text.byte(i)
+        let ok = (b >= 48 && b <= 57) || (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95 || b == 46
+        if !ok {
+            break
+        }
+        i += 1
+    }
+    if i == 0 {
+        ""
+    } else {
+        text[0..i].clone()
+    }
+}
+
+priv fn method_name(diag: str) -> str {
+    let .Some(rest) = after(diag, "no method `.") else {
+        return ""
+    }
+    let name = take_ident(rest)
+    name
+}
+
+priv fn unbound_name(diag: str) -> str {
+    let .Some(rest) = after(diag, "unbound_name: ") else {
+        return ""
+    }
+    if rest.contains(" is not bound") {
+        let found = try rest.find(" is not bound")
+        match found {
+            .Ok(at) => rest[0..at].clone(),
+            .Err(_) => take_ident(rest),
+        }
+    } else {
+        take_ident(rest)
+    }
+}
+
+priv fn diag_code(diag: str) -> str {
+    if diag.contains("dot_call") {
+        "dot_call"
+    } else if diag.contains("unbound_name") {
+        "unbound_name"
+    } else {
+        ""
+    }
+}
+
+priv fn push_unique(mut items: Vec<str>, value: str) {
+    if value.is_empty() {
+        return
+    }
+    if items.contains(value) {
+        return
+    }
+    items.push(value.clone())
+}
+
+priv fn collect_paths(text: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let i: u64 = 0
+    while i < text.len() {
+        let b = text.byte(i)
+        let start_ok = (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 95
+        if start_ok {
+            let start = i
+            i += 1
+            while i < text.len() {
+                let c = text.byte(i)
+                let ok = (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 95 || c == 46
+                if !ok {
+                    break
+                }
+                i += 1
+            }
+            let token = text[start..i].clone()
+            if token.contains(".") {
+                push_unique(mut out, token)
+            }
+        } else {
+            i += 1
+        }
+    }
+    out
+}
+
+pub fn hits_from_text(text: str) -> Vec<Hit> {
+    let hits: Vec<Hit> = []
+    let lines = text.lines()
+    let i: u64 = 0
+    while i < lines.len() {
+        let line = lines[i].clone()
+        let code = diag_code(line)
+        if !code.is_empty() {
+            let needles: Vec<str> = []
+            if code == "dot_call" {
+                push_unique(mut needles, method_name(line))
+            } else {
+                push_unique(mut needles, unbound_name(line))
+            }
+            let window = line.clone()
+            let j: u64 = 1
+            while j <= 4 && i + j < lines.len() {
+                window.push("\n")
+                window.push(lines[i + j].clone())
+                j += 1
+            }
+            for path in collect_paths(window) {
+                push_unique(mut needles, path)
+            }
+            for needle in needles {
+                hits.push(Hit { code: code.clone(), needle: needle.clone(), diagnostic: line.clone() })
+            }
+        }
+        i += 1
+    }
+    hits
+}
+
+pub fn diagnostics_from_saved(text: str) -> str {
+    let trimmed = text.trim()
+    if trimmed.starts_with("{") && trimmed.contains("\"diagnostics\"") {
+        trimmed.clone()
+    } else {
+        text.clone()
+    }
+}

@@ -1,0 +1,14 @@
+namespace namebridge
+
+pub struct Fail {
+    pub code: u8,
+    pub message: str,
+}
+
+pub fn fail_usage(message: str) -> Fail {
+    Fail { code: 2, message: message.clone() }
+}
+
+pub fn fail_env(message: str) -> Fail {
+    Fail { code: 2, message: message.clone() }
+}
