@@ -1,0 +1,112 @@
+namespace namebridge
+
+pub fn usage() -> str {
+    """
+namebridge — suggest Blood 0.0.29 API names for familiar foreign names
+
+Usage:
+  namebridge check     [options]     run blood check and add suggestions
+  namebridge annotate  [FILE]        read saved blood check output (stdin if omitted or -)
+  namebridge mappings  [options]     print the verified mapping table
+
+Options:
+  --project DIR         project directory for check (default: current directory)
+  --compiler PATH       compiler executable override
+  --json                machine-readable report
+  -h, --help            show this help
+
+"""
+}
+
+pub fn execute(args: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } {
+    try {
+        let (code, text) = dispatch(args)?
+        std.sys.Stdio.write_out(text)?
+        code
+    } catch {
+        Fail { code, message } => {
+            if code == 0 {
+                if (try std.sys.Stdio.write_out(message)).is_err() {
+                    return 1
+                }
+                0
+            } else {
+                std.sys.Stdio.eprintln("namebridge: $message")
+                code
+            }
+        },
+        std.sys.IoError { .. } => 1,
+    }
+}
+
+priv fn dispatch(args: Vec<str>) -> (u8, str) needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } fails { Fail } {
+    if args.is_empty() {
+        fail fail_usage("missing command; try namebridge --help")
+    }
+    if args[0] == "-h" || args[0] == "--help" {
+        fail Fail { code: 0, message: usage() }
+    }
+    let command = args[0].clone()
+    let project = ""
+    let compiler: Option<str> = .None
+    let json = false
+    let file = ""
+    let i: u64 = 1
+    while i < args.len() {
+        let arg = args[i].clone()
+        if arg == "-h" || arg == "--help" {
+            fail Fail { code: 0, message: usage() }
+        } else if arg == "--json" {
+            json = true
+        } else if arg == "--project" {
+            i += 1
+            if i >= args.len() {
+                fail fail_usage("--project needs a directory")
+            }
+            project = args[i].clone()
+        } else if arg == "--compiler" {
+            i += 1
+            if i >= args.len() {
+                fail fail_usage("--compiler needs a path")
+            }
+            compiler = .Some(args[i].clone())
+        } else if arg.starts_with("-") && arg != "-" {
+            fail fail_usage("unknown option '$arg'")
+        } else if command == "annotate" && file.is_empty() {
+            file = arg.clone()
+        } else {
+            fail fail_usage("unexpected argument '$arg'")
+        }
+        i += 1
+    }
+    if command == "mappings" {
+        (0, format_mappings(json))
+    } else if command == "annotate" {
+        let text = read_input(file)?
+        let items = suggestions_for(text)
+        let report = format_suggestions(items, json)
+        if items.is_empty() {
+            (0, report)
+        } else {
+            (1, report)
+        }
+    } else if command == "check" {
+        let start = if project.is_empty() { cwd()? } else { project.clone() }
+        let path = compiler_path(compiler)?
+        let _ = require_pinned(path)?
+        let (check_code, check_text) = run_check(path, start)?
+        let items = suggestions_for(check_text)
+        let report = check_text.clone()
+        if !report.ends_with("\n") && !report.is_empty() {
+            report.push("\n")
+        }
+        report.push(format_suggestions(items, json))
+        (check_code, report)
+    } else {
+        fail fail_usage("unknown command '$command'")
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } {
+    execute(std.os.args())
+}

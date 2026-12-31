@@ -1,0 +1,1612 @@
+namespace namebridge
+
+pub struct Mapping {
+    pub foreign: str,
+    pub kind: str,
+    pub langs: str,
+    pub blood: str,
+    pub probe_body: str,
+    pub probe_needs: str,
+    pub probe_fails: str,
+}
+
+pub fn mappings() -> Vec<Mapping> {
+    let out: Vec<Mapping> = []
+    out.push(Mapping {
+        foreign: "startsWith",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".starts_with(prefix)",
+        probe_body: """
+let _ = "hello".starts_with("he")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "startswith",
+        kind: "method",
+        langs: "Python",
+        blood: ".starts_with(prefix)",
+        probe_body: """
+let _ = "hello".starts_with("he")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "HasPrefix",
+        kind: "method",
+        langs: "Go",
+        blood: ".starts_with(prefix)",
+        probe_body: """
+let _ = "hello".starts_with("he")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "endsWith",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".ends_with(suffix)",
+        probe_body: """
+let _ = "hello".ends_with("lo")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "endswith",
+        kind: "method",
+        langs: "Python",
+        blood: ".ends_with(suffix)",
+        probe_body: """
+let _ = "hello".ends_with("lo")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "HasSuffix",
+        kind: "method",
+        langs: "Go",
+        blood: ".ends_with(suffix)",
+        probe_body: """
+let _ = "hello".ends_with("lo")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "includes",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".contains(needle)",
+        probe_body: """
+let _ = "hello".contains("ell")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "indexOf",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".find(needle) on str (fails NotFound); .index_of(x) on Vec (fails NotFound)",
+        probe_body: """
+let i = "hello".find("e")?
+    let _ = i
+""",
+        probe_needs: "",
+        probe_fails: "std.NotFound",
+    })
+    out.push(Mapping {
+        foreign: "toLowerCase",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".lower()",
+        probe_body: """
+let _ = "Hi".lower()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "toUpperCase",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".upper()",
+        probe_body: """
+let _ = "Hi".upper()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "to_lowercase",
+        kind: "method",
+        langs: "Rust",
+        blood: ".lower() or std.text.lower(s)",
+        probe_body: """
+let _ = std.text.lower("Hi")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "to_uppercase",
+        kind: "method",
+        langs: "Rust",
+        blood: ".upper() or std.text.upper(s)",
+        probe_body: """
+let _ = std.text.upper("Hi")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "to_ascii_lowercase",
+        kind: "method",
+        langs: "Rust",
+        blood: "std.text.ascii_lower_str(s)",
+        probe_body: """
+let _ = std.text.ascii_lower_str("Hi")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "to_ascii_uppercase",
+        kind: "method",
+        langs: "Rust",
+        blood: "std.text.ascii_upper_str(s)",
+        probe_body: """
+let _ = std.text.ascii_upper_str("Hi")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "ToLower",
+        kind: "method",
+        langs: "Go",
+        blood: ".lower()",
+        probe_body: """
+let _ = "Hi".lower()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "ToUpper",
+        kind: "method",
+        langs: "Go",
+        blood: ".upper()",
+        probe_body: """
+let _ = "Hi".upper()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "trimLeft",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".trim_start()",
+        probe_body: """
+let _ = "  hi".trim_start()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "trimStart",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".trim_start()",
+        probe_body: """
+let _ = "  hi".trim_start()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "lstrip",
+        kind: "method",
+        langs: "Python",
+        blood: ".trim_start()",
+        probe_body: """
+let _ = "  hi".trim_start()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "trimRight",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".trim_end()",
+        probe_body: """
+let _ = "hi  ".trim_end()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "trimEnd",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".trim_end()",
+        probe_body: """
+let _ = "hi  ".trim_end()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "rstrip",
+        kind: "method",
+        langs: "Python",
+        blood: ".trim_end()",
+        probe_body: """
+let _ = "hi  ".trim_end()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strip",
+        kind: "method",
+        langs: "Python",
+        blood: ".trim()",
+        probe_body: """
+let _ = "  hi  ".trim()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "replaceAll",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".replace(from, to)",
+        probe_body: """
+let _ = "hello".replace("l", "L")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "replace_all",
+        kind: "method",
+        langs: "Rust",
+        blood: ".replace(from, to)",
+        probe_body: """
+let _ = "hello".replace("l", "L")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "toString",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: "string interpolation \"$$x\" or std.text.show(x)",
+        probe_body: """
+let n: u64 = 3
+    let _ = std.text.show(n)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "to_string",
+        kind: "method",
+        langs: "Rust",
+        blood: "string interpolation \"$$x\" or std.text.show(x)",
+        probe_body: """
+let n: u64 = 3
+    let _ = "$$n"
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "push_str",
+        kind: "method",
+        langs: "Rust",
+        blood: ".push(text) on str",
+        probe_body: """
+let s = "a"
+    s.push("b")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "as_bytes",
+        kind: "method",
+        langs: "Rust",
+        blood: "std.bytes.of_str(s)",
+        probe_body: """
+let _ = std.bytes.of_str("hi")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "encode",
+        kind: "method",
+        langs: "Python",
+        blood: "std.bytes.of_str(s)",
+        probe_body: """
+let _ = std.bytes.of_str("hi")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "bytes",
+        kind: "method",
+        langs: "Rust",
+        blood: "std.bytes.of_str(s)",
+        probe_body: """
+let _ = std.bytes.of_str("hi")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "decode",
+        kind: "method",
+        langs: "Python",
+        blood: ".to_str() on Vec<u8> or std.bytes.Bytes (fails Malformed)",
+        probe_body: """
+let v = std.bytes.of_str("hi")
+    let s = v.to_str()?
+    let _ = s
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed",
+    })
+    out.push(Mapping {
+        foreign: "isEmpty",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".is_empty()",
+        probe_body: """
+let _ = "hi".is_empty()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "charAt",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".byte(i) (byte index, not a Unicode scalar)",
+        probe_body: """
+let _ = "hi".byte(0)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "substring",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: "s[a..b] then .clone() to own",
+        probe_body: """
+let s = "hello"
+    let _ = s[0..2].clone()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "substr",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: "s[a..b] then .clone() to own",
+        probe_body: """
+let s = "hello"
+    let _ = s[1..3].clone()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "parse",
+        kind: "method",
+        langs: "Rust",
+        blood: "\"3\".parse_u64() or std.num.parse_u64 / parse_i64 / parse_f64",
+        probe_body: """
+let n = "3".parse_u64()?
+    let _ = n
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed, std.Overflow",
+    })
+    out.push(Mapping {
+        foreign: "append",
+        kind: "method",
+        langs: "Python, Go",
+        blood: ".push(x) on Vec",
+        probe_body: """
+let v: Vec<u64> = []
+    v.push(1)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "extend",
+        kind: "method",
+        langs: "Python, Rust",
+        blood: ".append_cloned(more) or .extend(iter) on Vec",
+        probe_body: """
+let v: Vec<u64> = [1]
+    let more: Vec<u64> = [2]
+    v.append_cloned(more)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "forEach",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: "for x in xs { ... }",
+        probe_body: """
+let v: Vec<u64> = [1]
+    for x in v {
+        let _ = x
+    }
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "reduce",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".fold(init) { acc, x => ... }",
+        probe_body: """
+let v: Vec<u64> = [1, 2]
+    let _ = v.fold(0u64) { acc, x => acc + x }
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "join",
+        kind: "method",
+        langs: "TypeScript, JavaScript, Python",
+        blood: "std.text.join(parts, sep)",
+        probe_body: """
+let parts: Vec<str> = ["a", "b"]
+    let _ = std.text.join(parts, ",")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "concat",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".append_cloned(more) on Vec",
+        probe_body: """
+let v: Vec<u64> = [1]
+    let more: Vec<u64> = [2]
+    v.append_cloned(more)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "some",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".any { x => ... } on Vec",
+        probe_body: """
+let v: Vec<u64> = [1]
+    let _ = v.any { x => x == 1 }
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "every",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".all { x => ... } on Vec",
+        probe_body: """
+let v: Vec<u64> = [1]
+    let _ = v.all { x => x == 1 }
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "findIndex",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".find_index { x => ... } on Vec",
+        probe_body: """
+let v: Vec<u64> = [1]
+    let _ = v.find_index { x => x == 1 }
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "unshift",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".insert(0, x) on Vec (fails NotFound)",
+        probe_body: """
+let v: Vec<u64> = []
+    v.insert(0, 1)?
+""",
+        probe_needs: "",
+        probe_fails: "std.NotFound",
+    })
+    out.push(Mapping {
+        foreign: "set",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".insert(k, v) on Map",
+        probe_body: """
+let m = Map.new<str, u64>()
+    m.insert("a", 1)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "has",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".contains(k) on Map or Set",
+        probe_body: """
+let m = Map.new<str, u64>()
+    let _ = m.contains("a")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "delete",
+        kind: "method",
+        langs: "TypeScript, JavaScript",
+        blood: ".remove(k) on Map or Set",
+        probe_body: """
+let m = Map.new<str, u64>()
+    let _ = m.remove("a")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "add",
+        kind: "method",
+        langs: "Python, JavaScript Set",
+        blood: ".insert(x) on Set",
+        probe_body: """
+let s = Set.new<str>()
+    let _ = s.insert("a")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "isSome",
+        kind: "method",
+        langs: "TypeScript-style",
+        blood: ".is_some()",
+        probe_body: """
+let o: Option<u64> = .Some(1)
+    let _ = o.is_some()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "isNone",
+        kind: "method",
+        langs: "TypeScript-style",
+        blood: ".is_none()",
+        probe_body: """
+let o: Option<u64> = .None
+    let _ = o.is_none()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "unwrapOr",
+        kind: "method",
+        langs: "TypeScript-style",
+        blood: ".unwrap_or(fallback)",
+        probe_body: """
+let o: Option<u64> = .None
+    let _ = o.unwrap_or(0)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "unwrap",
+        kind: "method",
+        langs: "Rust",
+        blood: "? to propagate, or .unwrap_or(fallback)",
+        probe_body: """
+let o: Option<u64> = .None
+    let _ = o.unwrap_or(0)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "expect",
+        kind: "method",
+        langs: "Rust",
+        blood: "? to propagate, or .unwrap_or(fallback)",
+        probe_body: """
+let o: Option<u64> = .Some(1)
+    let _ = o.unwrap_or(0)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "copy",
+        kind: "method",
+        langs: "Rust",
+        blood: ".clone() to duplicate, or .to_owned() for a view",
+        probe_body: """
+let _ = "a".clone()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "len",
+        kind: "name",
+        langs: "Python, Go",
+        blood: "x.len()",
+        probe_body: """
+let _ = "hi".len()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "println",
+        kind: "name",
+        langs: "Rust",
+        blood: "std.sys.Stdio.write_out(\"...\\n\")?",
+        probe_body: """
+std.sys.Stdio.write_out("hi\n")?
+""",
+        probe_needs: "std.sys.Stdio",
+        probe_fails: "std.sys.IoError",
+    })
+    out.push(Mapping {
+        foreign: "print",
+        kind: "name",
+        langs: "Python, Go",
+        blood: "std.sys.Stdio.write_out(...)? or std.sys.Stdio.eprintln(...)",
+        probe_body: """
+std.sys.Stdio.eprintln("hi")
+""",
+        probe_needs: "std.sys.Stdio",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "parseInt",
+        kind: "name",
+        langs: "TypeScript, JavaScript",
+        blood: "std.num.parse_i64(s) or std.num.parse_u64(s)",
+        probe_body: """
+let n = std.num.parse_i64("3")?
+    let _ = n
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed, std.Overflow",
+    })
+    out.push(Mapping {
+        foreign: "parseFloat",
+        kind: "name",
+        langs: "TypeScript, JavaScript",
+        blood: "std.num.parse_f64(s)",
+        probe_body: """
+let n = std.num.parse_f64("3.5")?
+    let _ = n
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed",
+    })
+    out.push(Mapping {
+        foreign: "int",
+        kind: "name",
+        langs: "Python",
+        blood: "std.num.parse_i64(s)",
+        probe_body: """
+let n = std.num.parse_i64("3")?
+    let _ = n
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed, std.Overflow",
+    })
+    out.push(Mapping {
+        foreign: "float",
+        kind: "name",
+        langs: "Python",
+        blood: "std.num.parse_f64(s)",
+        probe_body: """
+let n = std.num.parse_f64("3.5")?
+    let _ = n
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed",
+    })
+    out.push(Mapping {
+        foreign: "format",
+        kind: "name",
+        langs: "Rust, Python",
+        blood: "string interpolation \"$${expr}\"",
+        probe_body: """
+let n: u64 = 3
+    let _ = "n is $${n}"
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "panic",
+        kind: "name",
+        langs: "Rust, Go",
+        blood: "fail Error { ... } or return an error",
+        probe_body: """
+fail std.Malformed { at: 0 }
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed",
+    })
+    out.push(Mapping {
+        foreign: "HashMap",
+        kind: "name",
+        langs: "Rust",
+        blood: "Map.new<K, V>()",
+        probe_body: """
+let _ = Map.new<str, u64>()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "HashSet",
+        kind: "name",
+        langs: "Rust",
+        blood: "Set.new<T>()",
+        probe_body: """
+let _ = Set.new<str>()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "BTreeMap",
+        kind: "name",
+        langs: "Rust",
+        blood: "std.OrderedMap.new<K, V>()",
+        probe_body: """
+let _ = std.OrderedMap.new<str, u64>()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "min",
+        kind: "name",
+        langs: "Python",
+        blood: "std.num.min(a, b)",
+        probe_body: """
+let _ = std.num.min(1u64, 2u64)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "max",
+        kind: "name",
+        langs: "Python",
+        blood: "std.num.max(a, b)",
+        probe_body: """
+let _ = std.num.max(1u64, 2u64)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "abs",
+        kind: "name",
+        langs: "Python",
+        blood: "x.abs() on signed integers and floats",
+        probe_body: """
+let x: i64 = -3
+    let _ = x.abs()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "sorted",
+        kind: "name",
+        langs: "Python",
+        blood: "mut v then v.sort(), or v.sorted_by_key { x => key }",
+        probe_body: """
+let v: Vec<u64> = [2, 1]
+    v.sort()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "isNaN",
+        kind: "name",
+        langs: "TypeScript, JavaScript",
+        blood: "x.is_nan() on f32/f64",
+        probe_body: """
+let x: f64 = 1.0
+    let _ = x.is_nan()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "String",
+        kind: "name",
+        langs: "TypeScript, JavaScript",
+        blood: "std.text.show(x) or \"$$x\"",
+        probe_body: """
+let n: u64 = 3
+    let _ = std.text.show(n)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "open",
+        kind: "name",
+        langs: "Python",
+        blood: "std.sys.Fs.read_text(path) or std.sys.Fs.read(path)",
+        probe_body: """
+let _ = std.sys.Fs.exists("nope.txt")?
+""",
+        probe_needs: "std.sys.Fs",
+        probe_fails: "std.sys.IoError",
+    })
+    out.push(Mapping {
+        foreign: "JSON.stringify",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "std.json.encode(value)",
+        probe_body: """
+let _ = std.json.encode(1u64)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "JSON.parse",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "std.json.decode<T>(text) (fails std.json.Bad)",
+        probe_body: """
+let v = std.json.decode<u64>("1")?
+    let _ = v
+""",
+        probe_needs: "",
+        probe_fails: "std.json.Bad",
+    })
+    out.push(Mapping {
+        foreign: "json.dumps",
+        kind: "path",
+        langs: "Python",
+        blood: "std.json.encode(value)",
+        probe_body: """
+let _ = std.json.encode(1u64)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "json.loads",
+        kind: "path",
+        langs: "Python",
+        blood: "std.json.decode<T>(text) (fails std.json.Bad)",
+        probe_body: """
+let v = std.json.decode<std.json.Value>("{}")?
+    let _ = v
+""",
+        probe_needs: "",
+        probe_fails: "std.json.Bad",
+    })
+    out.push(Mapping {
+        foreign: "Math.min",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "std.num.min(a, b) or x.min(y) on floats",
+        probe_body: """
+let _ = std.num.min(1u64, 2u64)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Math.max",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "std.num.max(a, b) or x.max(y) on floats",
+        probe_body: """
+let _ = std.num.max(1u64, 2u64)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Math.abs",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "x.abs()",
+        probe_body: """
+let x: f64 = -1.5
+    let _ = x.abs()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Math.floor",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "x.floor()",
+        probe_body: """
+let x: f64 = 1.5
+    let _ = x.floor()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Math.ceil",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "x.ceil()",
+        probe_body: """
+let x: f64 = 1.5
+    let _ = x.ceil()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Math.round",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "x.round()",
+        probe_body: """
+let x: f64 = 1.5
+    let _ = x.round()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Math.sqrt",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "x.sqrt()",
+        probe_body: """
+let x: f64 = 9.0
+    let _ = x.sqrt()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Math.sin",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "x.sin()",
+        probe_body: """
+let x: f64 = 0.0
+    let _ = x.sin()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Math.cos",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "x.cos()",
+        probe_body: """
+let x: f64 = 0.0
+    let _ = x.cos()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "console.log",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "std.sys.Stdio.write_out(...)?",
+        probe_body: """
+std.sys.Stdio.write_out("hi\n")?
+""",
+        probe_needs: "std.sys.Stdio",
+        probe_fails: "std.sys.IoError",
+    })
+    out.push(Mapping {
+        foreign: "Object.keys",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: ".keys() on Map",
+        probe_body: """
+let m = Map.new<str, u64>()
+    let _ = m.keys()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Number.isFinite",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "x.is_finite() on f32/f64",
+        probe_body: """
+let x: f64 = 1.0
+    let _ = x.is_finite()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Date.now",
+        kind: "path",
+        langs: "TypeScript, JavaScript",
+        blood: "std.time.wall_ns()",
+        probe_body: """
+let _ = std.time.wall_ns()
+""",
+        probe_needs: "std.sys.Clock",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strings.HasPrefix",
+        kind: "path",
+        langs: "Go",
+        blood: ".starts_with(prefix)",
+        probe_body: """
+let _ = "hello".starts_with("he")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strings.HasSuffix",
+        kind: "path",
+        langs: "Go",
+        blood: ".ends_with(suffix)",
+        probe_body: """
+let _ = "hello".ends_with("lo")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strings.Contains",
+        kind: "path",
+        langs: "Go",
+        blood: ".contains(needle)",
+        probe_body: """
+let _ = "hello".contains("ell")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strings.ToLower",
+        kind: "path",
+        langs: "Go",
+        blood: ".lower() or std.text.lower(s)",
+        probe_body: """
+let _ = std.text.lower("Hi")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strings.ToUpper",
+        kind: "path",
+        langs: "Go",
+        blood: ".upper() or std.text.upper(s)",
+        probe_body: """
+let _ = std.text.upper("Hi")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strings.Join",
+        kind: "path",
+        langs: "Go",
+        blood: "std.text.join(parts, sep)",
+        probe_body: """
+let parts: Vec<str> = ["a", "b"]
+    let _ = std.text.join(parts, ",")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strings.Split",
+        kind: "path",
+        langs: "Go",
+        blood: ".split(sep)",
+        probe_body: """
+let _ = "a,b".split(",")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strings.TrimSpace",
+        kind: "path",
+        langs: "Go",
+        blood: ".trim()",
+        probe_body: """
+let _ = "  hi  ".trim()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strconv.Atoi",
+        kind: "path",
+        langs: "Go",
+        blood: "std.num.parse_i64(s)",
+        probe_body: """
+let n = std.num.parse_i64("3")?
+    let _ = n
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed, std.Overflow",
+    })
+    out.push(Mapping {
+        foreign: "strconv.ParseInt",
+        kind: "path",
+        langs: "Go",
+        blood: "std.num.parse_i64(s)",
+        probe_body: """
+let n = std.num.parse_i64("3")?
+    let _ = n
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed, std.Overflow",
+    })
+    out.push(Mapping {
+        foreign: "strconv.ParseFloat",
+        kind: "path",
+        langs: "Go",
+        blood: "std.num.parse_f64(s)",
+        probe_body: """
+let n = std.num.parse_f64("3.5")?
+    let _ = n
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed",
+    })
+    out.push(Mapping {
+        foreign: "strconv.Itoa",
+        kind: "path",
+        langs: "Go",
+        blood: "std.text.show(n) or \"$$n\"",
+        probe_body: """
+let n: i64 = 3
+    let _ = std.text.show(n)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "fmt.Println",
+        kind: "path",
+        langs: "Go",
+        blood: "std.sys.Stdio.write_out(\"...\\n\")?",
+        probe_body: """
+std.sys.Stdio.write_out("hi\n")?
+""",
+        probe_needs: "std.sys.Stdio",
+        probe_fails: "std.sys.IoError",
+    })
+    out.push(Mapping {
+        foreign: "fmt.Sprintf",
+        kind: "path",
+        langs: "Go",
+        blood: "string interpolation \"$${expr}\"",
+        probe_body: """
+let n: u64 = 3
+    let _ = "n=$${n}"
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "os.Getenv",
+        kind: "path",
+        langs: "Go",
+        blood: "std.sys.Env.var(name) or std.os.env(name)",
+        probe_body: """
+let _ = std.sys.Env.var("HOME")
+""",
+        probe_needs: "std.sys.Env",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "os.path.join",
+        kind: "path",
+        langs: "Python",
+        blood: "std.path.join(base, child)",
+        probe_body: """
+let _ = std.path.join("a", "b")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "filepath.Join",
+        kind: "path",
+        langs: "Go",
+        blood: "std.path.join(base, child)",
+        probe_body: """
+let _ = std.path.join("a", "b")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "path.join",
+        kind: "path",
+        langs: "TypeScript, Node",
+        blood: "std.path.join(base, child)",
+        probe_body: """
+let _ = std.path.join("a", "b")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "fs.readFileSync",
+        kind: "path",
+        langs: "TypeScript, Node",
+        blood: "std.sys.Fs.read_text(path) or std.sys.Fs.read(path)",
+        probe_body: """
+let _ = try std.sys.Fs.exists("nope.txt")
+""",
+        probe_needs: "std.sys.Fs",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "fs.writeFileSync",
+        kind: "path",
+        langs: "TypeScript, Node",
+        blood: "std.sys.write_text(path, text)",
+        probe_body: """
+std.sys.write_text("/tmp/namebridge-probe-write.txt", "hi")?
+""",
+        probe_needs: "std.sys.Fs",
+        probe_fails: "std.sys.IoError",
+    })
+    out.push(Mapping {
+        foreign: "os.path.exists",
+        kind: "path",
+        langs: "Python",
+        blood: "std.sys.Fs.exists(path)",
+        probe_body: """
+let _ = std.sys.Fs.exists("/tmp")?
+""",
+        probe_needs: "std.sys.Fs",
+        probe_fails: "std.sys.IoError",
+    })
+    out.push(Mapping {
+        foreign: "os.listdir",
+        kind: "path",
+        langs: "Python",
+        blood: "std.sys.Fs.list(path)",
+        probe_body: """
+let _ = std.sys.Fs.list("/tmp")?
+""",
+        probe_needs: "std.sys.Fs",
+        probe_fails: "std.sys.IoError",
+    })
+    out.push(Mapping {
+        foreign: "time.Now",
+        kind: "path",
+        langs: "Go",
+        blood: "std.time.wall_ns()",
+        probe_body: """
+let _ = std.time.wall_ns()
+""",
+        probe_needs: "std.sys.Clock",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "time.Sleep",
+        kind: "path",
+        langs: "Go",
+        blood: "std.time.sleep(duration)",
+        probe_body: """
+std.time.sleep(std.time.millis(0))
+""",
+        probe_needs: "std.sys.Clock",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "hex.EncodeToString",
+        kind: "path",
+        langs: "Go",
+        blood: "std.enc.hex_str(bytes)",
+        probe_body: """
+let b = std.bytes.of_str("hi")
+    let _ = std.enc.hex_str(b.view_of())
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "base64.b64encode",
+        kind: "path",
+        langs: "Python",
+        blood: "std.enc.base64_str(bytes, .Standard)",
+        probe_body: """
+let b = std.bytes.of_str("hi")
+    let _ = std.enc.base64_str(b.view_of(), .Standard)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "base64.StdEncoding.EncodeToString",
+        kind: "path",
+        langs: "Go",
+        blood: "std.enc.base64_str(bytes, .Standard)",
+        probe_body: """
+let b = std.bytes.of_str("hi")
+    let _ = std.enc.base64_str(b.view_of(), .Standard)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "JSON",
+        kind: "name",
+        langs: "TypeScript, JavaScript",
+        blood: "std.json.encode / std.json.decode<T>",
+        probe_body: """
+let _ = std.json.encode(1u64)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Math",
+        kind: "name",
+        langs: "TypeScript, JavaScript",
+        blood: "methods on f64 such as .sin(), .sqrt(), .floor(); std.num.min/max",
+        probe_body: """
+let x: f64 = 0.0
+    let _ = x.sin()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "console",
+        kind: "name",
+        langs: "TypeScript, JavaScript",
+        blood: "std.sys.Stdio.write_out / eprintln",
+        probe_body: """
+std.sys.Stdio.eprintln("hi")
+""",
+        probe_needs: "std.sys.Stdio",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strings",
+        kind: "name",
+        langs: "Go",
+        blood: "str methods such as .starts_with, .contains, .split, .trim",
+        probe_body: """
+let _ = "hello".starts_with("he")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "strconv",
+        kind: "name",
+        langs: "Go",
+        blood: "std.num.parse_i64 / parse_f64 and std.text.show",
+        probe_body: """
+let n = std.num.parse_i64("3")?
+    let _ = n
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed, std.Overflow",
+    })
+    out.push(Mapping {
+        foreign: "fmt",
+        kind: "name",
+        langs: "Go",
+        blood: "std.sys.Stdio.write_out or string interpolation",
+        probe_body: """
+let n: u64 = 1
+    let _ = "$$n"
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "json",
+        kind: "name",
+        langs: "Python",
+        blood: "std.json.encode / std.json.decode<T>",
+        probe_body: """
+let _ = std.json.encode(1u64)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "os",
+        kind: "name",
+        langs: "Python, Go",
+        blood: "std.sys.Env, std.sys.Fs, std.path",
+        probe_body: """
+let _ = std.path.join("a", "b")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "fs",
+        kind: "name",
+        langs: "TypeScript, Node",
+        blood: "std.sys.Fs.read_text / std.sys.write_text",
+        probe_body: """
+let _ = std.sys.Fs.exists("/tmp")?
+""",
+        probe_needs: "std.sys.Fs",
+        probe_fails: "std.sys.IoError",
+    })
+    out.push(Mapping {
+        foreign: "filepath",
+        kind: "name",
+        langs: "Go",
+        blood: "std.path.join",
+        probe_body: """
+let _ = std.path.join("a", "b")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "path",
+        kind: "name",
+        langs: "TypeScript, Node",
+        blood: "std.path.join",
+        probe_body: """
+let _ = std.path.join("a", "b")
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "time",
+        kind: "name",
+        langs: "Go",
+        blood: "std.time.wall_ns / std.time.sleep",
+        probe_body: """
+let _ = std.time.millis(1)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "hex",
+        kind: "name",
+        langs: "Go",
+        blood: "std.enc.hex_str",
+        probe_body: """
+let b = std.bytes.of_str("hi")
+    let _ = std.enc.hex_str(b.view_of())
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "base64",
+        kind: "name",
+        langs: "Python, Go",
+        blood: "std.enc.base64_str / base64_decode_vec",
+        probe_body: """
+let b = std.bytes.of_str("hi")
+    let _ = std.enc.base64_str(b.view_of(), .Standard)
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Date",
+        kind: "name",
+        langs: "TypeScript, JavaScript",
+        blood: "std.time.wall_ns() for Date.now; std.time.Date for a calendar date",
+        probe_body: """
+let _ = std.time.wall_ns()
+""",
+        probe_needs: "std.sys.Clock",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Object",
+        kind: "name",
+        langs: "TypeScript, JavaScript",
+        blood: ".keys() / .values() on Map",
+        probe_body: """
+let m = Map.new<str, u64>()
+    let _ = m.keys()
+""",
+        probe_needs: "",
+        probe_fails: "",
+    })
+    out.push(Mapping {
+        foreign: "Number",
+        kind: "name",
+        langs: "TypeScript, JavaScript",
+        blood: "std.num.parse_f64, or .is_nan() / .is_finite() on floats",
+        probe_body: """
+let n = std.num.parse_f64("1.5")?
+    let _ = n
+""",
+        probe_needs: "",
+        probe_fails: "std.Malformed",
+    })
+    out
+}
+
+priv fn mapping_count() -> u64 {
+    mappings().len()
+}
+
+pub fn lookup(needle: str) -> Vec<Mapping> {
+    let out: Vec<Mapping> = []
+    for item in mappings() {
+        if item.foreign == needle {
+            out.push(item.clone())
+        }
+    }
+    out
+}
+
+priv fn probe_source(item: Mapping) -> str {
+    let needs = if item.probe_needs.is_empty() { "" } else { " needs { ${item.probe_needs} }" }
+    let fails = if item.probe_fails.is_empty() { "" } else { " fails { ${item.probe_fails} }" }
+    "namespace probe\n\npub fn main() -> u8$needs$fails {\n    ${item.probe_body}\n    0\n}\n"
+}
+

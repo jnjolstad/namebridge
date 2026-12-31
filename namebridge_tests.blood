@@ -1,0 +1,138 @@
+namespace namebridge
+
+priv fn run(args: Vec<str>) -> (u8, str) needs { std.sys.Fs, std.sys.Env, std.sys.Process } fails { std.Malformed } {
+    provide { std.sys.Stdio.Capture } {
+        let code = execute(args)
+        let out = std.sys.Stdio.Capture.stdout_text()?
+        out.push(std.sys.Stdio.Capture.stderr_text()?)
+        (code, out)
+    }
+}
+
+priv fn compiler() -> str needs { std.sys.Env, std.sys.Fs } fails { Fail } {
+    compiler_path(.None)?
+}
+
+test "mapping table is unique and non-empty" {
+    let items = mappings()
+    assert items.len() > 0
+    let seen: Vec<str> = []
+    for item in items {
+        assert !item.foreign.is_empty()
+        assert !item.blood.is_empty()
+        assert !item.probe_body.is_empty()
+        assert !seen.contains(item.foreign)
+        seen.push(item.foreign.clone())
+    }
+    assert mapping_count() == items.len()
+}
+
+test "lookup finds the documented examples" {
+    assert lookup("startsWith").len() == 1
+    assert lookup("JSON.stringify").len() == 1
+    assert lookup("len").len() == 1
+    assert lookup("to_string").len() == 1
+    assert lookup("not_a_real_foreign_name").is_empty()
+}
+
+test "parses unknown-method and unknown-name diagnostics" {
+    let method = "[check] rejected dot_call: no method `.startsWith` on `str` (demo.main) at main.blood:5:13 (expr 3)\n --> main.blood:5:13\n  |\n5 |     let _ = s.startsWith(\"he\")\n"
+    let hits = hits_from_text(method)
+    assert hits.len() >= 1
+    assert hits[0].needle == "startsWith"
+    let name = "[load] rejected unbound_name: len (main.blood) at main.blood:5:13\n --> main.blood:5:13\n  |\n5 |     let _ = len(s)\n  hint: `len(x)` is `x.len()`\n"
+    let name_hits = hits_from_text(name)
+    assert name_hits.len() >= 1
+    assert name_hits[0].needle == "len"
+}
+
+test "qualified JSON.stringify is recovered from the source line" {
+    let text = "[load] rejected unbound_name: JSON (main.blood) at main.blood:4:13\n --> main.blood:4:13\n  |\n4 |     let _ = JSON.stringify(\"x\")\n"
+    let items = suggestions_for(text)
+    let found = false
+    for item in items {
+        if item.foreign == "JSON.stringify" {
+            found = true
+            assert item.blood.contains("std.json.encode")
+        }
+    }
+    assert found
+}
+
+test "parse-error diagnostics are left without API-name suggestions" {
+    let text = "[load] rejected syntax_error: Blood has no `as` cast operator; use `.to_u8()` instead (main.blood) at main.blood:5:15\n --> main.blood:5:15\n  |\n5 |     let _ = n as u8\n"
+    let items = suggestions_for(text)
+    assert items.is_empty()
+}
+
+test "annotate reads saved check output" {
+    provide { std.sys.Host } {
+        let tmp = std.test.TempDir.with_prefix("namebridge")?
+        defer std.test.TempDir.close_quiet(move tmp)
+        let path = tmp.join("check.txt")?
+        std.sys.write_text(path, "[check] rejected dot_call: no method `.startsWith` on `str` (demo.main) at main.blood:5:13\n --> main.blood:5:13\n  |\n5 |     let _ = s.startsWith(\"he\")\n")?
+        let (code, out) = run(["annotate", path.clone()])?
+        assert code == 1
+        assert out.contains("startsWith")
+        assert out.contains(".starts_with")
+    }
+}
+
+test "help and invalid commands" {
+    provide { std.sys.Host } {
+        let (help, help_out) = run(["--help"])?
+        assert help == 0
+        assert help_out.contains("namebridge")
+        let (bad, bad_out) = run(["nope"])?
+        assert bad == 2
+        assert bad_out.contains("unknown command")
+        let (maps, maps_out) = run(["mappings"])?
+        assert maps == 0
+        assert maps_out.contains("startsWith")
+        assert maps_out.contains("JSON.stringify")
+    }
+}
+
+test "every mapping probe compiles with Blood 0.0.29" {
+    provide { std.sys.Host } {
+        let path = compiler()?
+        let version = require_pinned(path)?
+        assert version == "0.0.29"
+        let tmp = std.test.TempDir.with_prefix("namebridge-probe")?
+        defer std.test.TempDir.close_quiet(move tmp)
+        for item in mappings() {
+            let dir = tmp.join(item.foreign.replace(".", "_"))?
+            write_probe_project(dir, probe_source(item))?
+            let ok = check_probe(path, dir)?
+            assert ok
+        }
+    }
+}
+
+test "check annotates a live unknown-method error" {
+    provide { std.sys.Host } {
+        let path = compiler()?
+        let tmp = std.test.TempDir.with_prefix("namebridge-live")?
+        defer std.test.TempDir.close_quiet(move tmp)
+        let dir = tmp.path()
+        write_probe_project(dir, "namespace probe\n\npub fn main() -> u8 {\n    let s = \"hello\"\n    let _ = s.startsWith(\"he\")\n    0\n}\n")?
+        let (code, out) = run(["check", "--project", dir.clone(), "--compiler", path.clone()])?
+        assert code == 1
+        assert out.contains("startsWith")
+        assert out.contains(".starts_with")
+    }
+}
+
+test "check annotates JSON.stringify from a live unbound name" {
+    provide { std.sys.Host } {
+        let path = compiler()?
+        let tmp = std.test.TempDir.with_prefix("namebridge-json")?
+        defer std.test.TempDir.close_quiet(move tmp)
+        let dir = tmp.path()
+        write_probe_project(dir, "namespace probe\n\npub fn main() -> u8 {\n    let _ = JSON.stringify(\"x\")\n    0\n}\n")?
+        let (code, out) = run(["check", "--project", dir.clone(), "--compiler", path.clone()])?
+        assert code == 1
+        assert out.contains("JSON.stringify")
+        assert out.contains("std.json.encode")
+    }
+}
